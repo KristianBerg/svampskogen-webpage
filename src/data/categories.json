@@ -47,5 +47,12 @@
       "sv": "Friluftsliv",
       "en": "Outdoors"
     }
+  },
+  {
+    "id": "prints",
+    "name": {
+      "sv": "Prints",
+      "en": "Prints"
+    }
   }
 ]

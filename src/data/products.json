@@ -156,7 +156,7 @@
     "slug": "odlingskit-citronmussling-rund",
     "priceOre": 19500,
     "vatRate": 0.25,
-    "published": true,
+    "published": false,
     "inStock": true,
     "category": "odlingskit",
     "brand": "Ecofungi",
@@ -1194,6 +1194,74 @@
     "description": {
       "sv": "Opinels svampkniv i en elegant tappning, med handtag av valnöt och en orange snodd. Kniven ligger i en presentask i trä, så den är fin att ge bort. Det böjda bladet skär av foten och den tandade ryggen skrapar bort jord och skadade partier. Borsten i handtagets ände tar bort barr och mossa.\n\nValnöten har en fin ådring i toner från ljusbrunt till mörkbrunt. Bladet låses i öppet läge med Opinels säkerhetsring Virobloc.\n\nBladlängd: 8 cm\nHandtagslängd: 10,9 cm\nBlad: rostfritt stål\nTillverkad i Frankrike\n\nLevereras i presentask i trä.",
       "en": "An elegant take on Opinel's mushroom knife, with a walnut handle and an orange cord. The knife comes in a wooden gift case, so it's ready to give as a present. The curved blade cuts the stem and the serrated back scrapes off soil and damaged spots. The brush at the end of the handle sweeps away needles and moss.\n\nThe walnut has a fine grain in shades from light to dark brown. The blade locks open with Opinel's Virobloc safety ring.\n\nBlade length: 8 cm\nHandle length: 10.9 cm\nBlade: stainless steel\nMade in France\n\nComes in a wooden gift case."
+    }
+  },
+  {
+    "slug": "stolt-maria-petersson",
+    "priceOre": 12000,
+    "vatRate": 0.25,
+    "published": false,
+    "inStock": true,
+    "wholeImage": true,
+    "category": "prints",
+    "name": {
+      "sv": "Stolt - Maria Petersson",
+      "en": "Stolt - Maria Petersson"
+    },
+    "description": {
+      "sv": "Tryck i storlek A4",
+      "en": "Print in size A4"
+    }
+  },
+  {
+    "slug": "herr-kantarell-maria-petersson",
+    "priceOre": 12000,
+    "vatRate": 0.25,
+    "published": false,
+    "inStock": true,
+    "wholeImage": true,
+    "category": "prints",
+    "name": {
+      "sv": "Herr Kantarell - Maria Petersson",
+      "en": "Herr Kantarell - Maria Petersson"
+    },
+    "description": {
+      "sv": "Tryck i storlek A4",
+      "en": "Print in size A4"
+    }
+  },
+  {
+    "slug": "giftig-maria-petersson",
+    "priceOre": 12000,
+    "vatRate": 0.25,
+    "published": false,
+    "inStock": true,
+    "wholeImage": true,
+    "category": "prints",
+    "name": {
+      "sv": "Giftig (A4) - Maria Petersson",
+      "en": "Giftig (A4) - Maria Petersson"
+    },
+    "description": {
+      "sv": "Tryck i storlek A4",
+      "en": "Print in size A4"
+    }
+  },
+  {
+    "slug": "giftig-a5-maria-petersson",
+    "priceOre": 8000,
+    "vatRate": 0.25,
+    "published": false,
+    "inStock": true,
+    "wholeImage": true,
+    "category": "prints",
+    "name": {
+      "sv": "Giftig (A5) - Maria Petersson",
+      "en": "Giftig (A5) - Maria Petersson"
+    },
+    "description": {
+      "sv": "Tryck i storlek A5",
+      "en": "Print in size A4"
     }
   }
 ]
