@@ -1253,7 +1253,7 @@
     "slug": "stolt-maria-petersson",
     "priceOre": 12000,
     "vatRate": 0.25,
-    "published": false,
+    "published": true,
     "inStock": true,
     "wholeImage": true,
     "category": "prints",
@@ -1262,15 +1262,15 @@
       "en": "Stolt - Maria Petersson"
     },
     "description": {
-      "sv": "Tryck i storlek A4",
-      "en": "Print in size A4"
+      "sv": "Tryck av Maria Peterssons akvarell Stolt. Två stolta fjällskivlingar mot en blågrön bakgrund, den ena med hatten utbredd och den andra ung och fortfarande sluten.\n\nMaria Petersson är akvarellist, arkitekt och violinist och bor i Karlskronas skärgård.\n\nStorlek: A4 (21 × 29,7 cm)\nLevereras utan ram.",
+      "en": "A print of Maria Petersson's watercolour Stolt, named after the Swedish name for the parasol mushroom, stolt fjällskivling (\"proud\"). Two parasol mushrooms against a blue-green background, one with its cap spread wide and one young and still closed.\n\nMaria Petersson is a watercolourist, architect and violinist living in the Karlskrona archipelago.\n\nSize: A4 (21 × 29.7 cm)\nSold without a frame."
     }
   },
   {
     "slug": "herr-kantarell-maria-petersson",
     "priceOre": 12000,
     "vatRate": 0.25,
-    "published": false,
+    "published": true,
     "inStock": true,
     "wholeImage": true,
     "category": "prints",
@@ -1279,15 +1279,15 @@
       "en": "Herr Kantarell - Maria Petersson"
     },
     "description": {
-      "sv": "Tryck i storlek A4",
-      "en": "Print in size A4"
+      "sv": "Tryck av Maria Peterssons akvarell Herr Kantarell. En stor och en liten kantarell lyser guldgula bland strån och mossa mot en blågrå himmel.\n\nMaria Petersson är akvarellist, arkitekt och violinist och bor i Karlskronas skärgård.\n\nStorlek: A4 (21 × 29,7 cm)\nLevereras utan ram.",
+      "en": "A print of Maria Petersson's watercolour Herr Kantarell (\"Mr Chanterelle\"). A large and a small chanterelle glow golden yellow among grass and moss under a blue-grey sky.\n\nMaria Petersson is a watercolourist, architect and violinist living in the Karlskrona archipelago.\n\nSize: A4 (21 × 29.7 cm)\nSold without a frame."
     }
   },
   {
     "slug": "giftig-maria-petersson",
     "priceOre": 12000,
     "vatRate": 0.25,
-    "published": false,
+    "published": true,
     "inStock": true,
     "wholeImage": true,
     "category": "prints",
@@ -1296,15 +1296,15 @@
       "en": "Giftig (A4) - Maria Petersson"
     },
     "description": {
-      "sv": "Tryck i storlek A4",
-      "en": "Print in size A4"
+      "sv": "Tryck av Maria Peterssons akvarell Giftig. En röd flugsvamp med vita prickar står ensam mot en blågrön bakgrund, omgiven av strån.\n\nMaria Petersson är akvarellist, arkitekt och violinist och bor i Karlskronas skärgård.\n\nStorlek: A4 (21 × 29,7 cm)\nLevereras utan ram.\n\nFinns även i A5.",
+      "en": "A print of Maria Petersson's watercolour Giftig (\"Poisonous\"). A red fly agaric with white spots stands alone against a blue-green background, surrounded by grass.\n\nMaria Petersson is a watercolourist, architect and violinist living in the Karlskrona archipelago.\n\nSize: A4 (21 × 29.7 cm)\nSold without a frame.\n\nAlso available in A5."
     }
   },
   {
     "slug": "giftig-a5-maria-petersson",
     "priceOre": 8000,
     "vatRate": 0.25,
-    "published": false,
+    "published": true,
     "inStock": true,
     "wholeImage": true,
     "category": "prints",
@@ -1313,8 +1313,8 @@
       "en": "Giftig (A5) - Maria Petersson"
     },
     "description": {
-      "sv": "Tryck i storlek A5",
-      "en": "Print in size A4"
+      "sv": "Tryck av Maria Peterssons akvarell Giftig. En röd flugsvamp med vita prickar står ensam mot en blågrön bakgrund, omgiven av strån.\n\nMaria Petersson är akvarellist, arkitekt och violinist och bor i Karlskronas skärgård.\n\nStorlek: A5 (14,8 × 21 cm)\nLevereras utan ram.\n\nFinns även i A4.",
+      "en": "A print of Maria Petersson's watercolour Giftig (\"Poisonous\"). A red fly agaric with white spots stands alone against a blue-green background, surrounded by grass.\n\nMaria Petersson is a watercolourist, architect and violinist living in the Karlskrona archipelago.\n\nSize: A5 (14.8 × 21 cm)\nSold without a frame.\n\nAlso available in A4."
     }
   }
 ]
