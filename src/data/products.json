@@ -3,7 +3,7 @@
     "slug": "notknappare",
     "priceOre": 39500,
     "vatRate": 0.25,
-    "published": true,
+    "published": false,
     "inStock": true,
     "category": "wildlife-garden",
     "brand": "Wildlife Garden",
