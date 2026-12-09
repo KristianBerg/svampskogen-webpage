@@ -27,6 +27,8 @@ interface ResolvedLineItem {
   amountOre: number
   vatRate: number
   quantity: number
+  // Products only; sets the shipping band.
+  category?: string
   metadata: Record<string, string>
   // Only pickup and free shipping may be 0 kr; anything else at 0 is a catalog mistake.
   allowFree?: boolean
@@ -46,6 +48,7 @@ function resolveProduct(item: CheckoutLineItem, locale: Locale): ResolvedLineIte
     amountOre: product.priceOre,
     vatRate: product.vatRate,
     quantity: item.quantity,
+    category: product.category,
     metadata: {
       slug: product.slug,
       ...(chosen.length > 0 && {
@@ -58,8 +61,12 @@ function resolveProduct(item: CheckoutLineItem, locale: Locale): ResolvedLineIte
 // Added here rather than sent by the cart, so a tampered request can't leave it out.
 // The price depends on the products subtotal, which is computed here from the catalog
 // too, so the free shipping threshold can't be reached by a tampered request either.
-function resolveShipping(locale: Locale, productsSubtotalOre: number): ResolvedLineItem {
-  const amountOre = shippingPriceOre(productsSubtotalOre)
+function resolveShipping(
+  locale: Locale,
+  productsSubtotalOre: number,
+  categories: (string | undefined)[],
+): ResolvedLineItem {
+  const amountOre = shippingPriceOre(productsSubtotalOre, categories)
   const free = amountOre === 0
   return {
     name: `${SHIPPING_LABEL[locale]} – ${shippingMethod.name[locale]}${free ? ` (${FREE_SHIPPING_SUFFIX[locale]})` : ''}`,
@@ -198,7 +205,10 @@ export default {
       resolved.push(entry)
     }
     const productsSubtotalOre = resolved.reduce((sum, entry) => sum + entry.amountOre * entry.quantity, 0)
-    resolved.push(deliveryMethod === 'pickup' ? resolvePickup(locale) : resolveShipping(locale, productsSubtotalOre))
+    const categories = resolved.map((entry) => entry.category)
+    resolved.push(
+      deliveryMethod === 'pickup' ? resolvePickup(locale) : resolveShipping(locale, productsSubtotalOre, categories),
+    )
 
     const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
       httpClient: Stripe.createFetchHttpClient(),

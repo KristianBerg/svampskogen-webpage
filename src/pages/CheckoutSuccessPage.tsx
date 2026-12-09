@@ -93,7 +93,10 @@ export default function CheckoutSuccessPage() {
     .filter((row): row is OrderRow => Boolean(row.product))
 
   const subtotal = rows.reduce((sum, row) => sum + row.product.priceOre * row.item.quantity, 0)
-  const deliveryPriceOre = deliveryMethod === 'pickup' ? 0 : shippingPriceOre(subtotal)
+  const deliveryPriceOre = deliveryMethod === 'pickup' ? 0 : shippingPriceOre(
+          subtotal,
+          rows.map((row) => row.product.category),
+        )
   // Worked out from the saved cart, which can't see a discount code typed on Stripe's
   // page, so the label says so. Stripe's receipt has the amount actually charged.
   const total = subtotal + deliveryPriceOre

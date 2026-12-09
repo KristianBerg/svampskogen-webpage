@@ -105,12 +105,18 @@ function productDescription(product) {
 }
 
 // Matches the policy on the returns page (src/locales/sv/translation.json,
-// returns_*) and the DHL rate in src/data/shippingMethods.ts. Update together.
-const shippingPriceSek = 60
-const offerPolicies = {
+// returns_*) and the DHL rates in src/data/shippingMethods.ts. Update together.
+const shippingPriceSek = 79
+const heavyShippingPriceSek = 119
+const heavyShippingCategories = ['odlingskit']
+const offerPolicies = (product) => ({
   shippingDetails: {
     '@type': 'OfferShippingDetails',
-    shippingRate: { '@type': 'MonetaryAmount', value: shippingPriceSek, currency: 'SEK' },
+    shippingRate: {
+      '@type': 'MonetaryAmount',
+      value: heavyShippingCategories.includes(product.category) ? heavyShippingPriceSek : shippingPriceSek,
+      currency: 'SEK',
+    },
     shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'SE' },
     deliveryTime: {
       '@type': 'ShippingDeliveryTime',
@@ -127,7 +133,7 @@ const offerPolicies = {
     returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
     merchantReturnLink: `${siteUrl}/returns`,
   },
-}
+})
 
 // Product photos are numbered 1-full.webp, 2-full.webp, ... (see src/lib/productImages.ts).
 async function productPhotoPaths(slug) {
@@ -162,7 +168,7 @@ function productJsonLd(product, url, photoPaths, categoryNames) {
       availability: product.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'Svampskogen', url: `${siteUrl}/` },
-      ...offerPolicies,
+      ...offerPolicies(product),
     },
   }
   // "<" is escaped so catalog text can never close the script tag.
@@ -283,6 +289,7 @@ async function main() {
         .filter((page) => !page.noindex)
         .map((page) => ({ ...page, linkText: page.title.replace(/ – Svampskogen$/, '') })),
       shippingPriceSek,
+      heavyShippingPriceSek,
       // Plain spaces: the non-breaking one Intl puts before "kr" means nothing in Markdown.
       formatPrice: (amountOre) => formatPrice(amountOre).replace(/\s/g, ' '),
     }),

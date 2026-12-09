@@ -4,7 +4,13 @@ import { Link } from 'react-router-dom'
 import styled from 'styled-components'
 import { Page } from '../components/Page'
 import { products, type Product } from '../data/products'
-import { freeShippingOffer, isFreeShippingActive, shippingMethod, shippingPriceOre } from '../data/shippingMethods'
+import {
+  freeShippingOffer,
+  isFreeShippingActive,
+  regularShippingPriceOre,
+  shippingMethod,
+  shippingPriceOre,
+} from '../data/shippingMethods'
 import { cartItemKey } from '../context/cartContext'
 import { useCart } from '../hooks/useCart'
 import { formatPrice } from '../lib/formatPrice'
@@ -281,7 +287,9 @@ export default function CartPage() {
     .filter((row): row is CartRow => Boolean(row.product))
 
   const subtotal = rows.reduce((sum, row) => sum + row.product.priceOre * row.item.quantity, 0)
-  const shippingOre = shippingPriceOre(subtotal)
+  const categories = rows.map((row) => row.product.category)
+  const shippingOre = shippingPriceOre(subtotal, categories)
+  const regularShippingOre = regularShippingPriceOre(categories)
   const deliveryPriceOre = deliveryMethod === 'pickup' ? 0 : shippingOre
   const total = subtotal + deliveryPriceOre
   const offer = isFreeShippingActive() && deliveryMethod === 'shipping' ? freeShippingOffer : null
@@ -363,9 +371,9 @@ export default function CartPage() {
               />
               <span>
                 {shippingMethod.name[lang]}:{' '}
-                {shippingOre < shippingMethod.priceOre && (
+                {shippingOre < regularShippingOre && (
                   <>
-                    <OldPrice>{formatPrice(shippingMethod.priceOre)}</OldPrice>{' '}
+                    <OldPrice>{formatPrice(regularShippingOre)}</OldPrice>{' '}
                   </>
                 )}
                 {formatPrice(shippingOre)}

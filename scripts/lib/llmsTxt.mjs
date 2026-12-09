@@ -63,7 +63,7 @@ export function storeFromTemplate(html) {
   throw new Error('No Store JSON-LD found in index.html')
 }
 
-export function llmsTxt({ siteUrl, store, products, categories, pages, shippingPriceSek, formatPrice }) {
+export function llmsTxt({ siteUrl, store, products, categories, pages, shippingPriceSek, heavyShippingPriceSek, formatPrice }) {
   const { streetAddress, postalCode, addressLocality } = store.address
   const inStock = products.filter((product) => product.inStock)
   const groups = categories
@@ -94,7 +94,7 @@ ${group.items
 > Butik och webbutik i Malmö för svampplockning och friluftsliv. Odlingskit, plockpåsar, böcker, pyssel och presenter med naturen som tema, med leverans i hela Sverige.
 
 Fysisk butik på ${streetAddress}, ${postalCode} ${addressLocality} (Mitt Möllan). Öppet ${formatHours(store.openingHoursSpecification)}.
-Leverans med DHL inom Sverige för ${shippingPriceSek} kr, eller gratis upphämtning i butiken. 14 dagars ångerrätt.
+Leverans med DHL inom Sverige för ${shippingPriceSek} kr (${heavyShippingPriceSek} kr om beställningen innehåller ett odlingskit), eller gratis upphämtning i butiken. 14 dagars ångerrätt.
 Kontakt: ${store.email}
 
 ## Produkter
