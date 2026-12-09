@@ -236,10 +236,14 @@ export default {
         // page, so Stripe checks validity, expiry and use limits. The free shipping
         // threshold above still uses the undiscounted subtotal.
         allow_promotion_codes: true,
-        // Checkout always collects an email. Shipping orders get a name with the address;
-        // pickup orders ask for one directly so the order can be matched at the counter.
+        // Checkout always collects an email. Shipping orders get a name with the address,
+        // plus a phone number because DHL requires one to notify the recipient. Pickup
+        // orders ask for a name directly so the order can be matched at the counter.
         ...(deliveryMethod === 'shipping'
-          ? { shipping_address_collection: { allowed_countries: ['SE'] } }
+          ? {
+              shipping_address_collection: { allowed_countries: ['SE'] },
+              phone_number_collection: { enabled: true },
+            }
           : { name_collection: { individual: { enabled: true } } }),
         success_url: `${origin}/checkout/success`,
         cancel_url: `${origin}/checkout/cancel`,
