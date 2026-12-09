@@ -30,6 +30,7 @@ export const productImageCounts: Record<string, number> = {
   "mushrooms-of-britain-and-northern-europe": 1,
   notknappare: 2,
   "nya-svampboken": 1,
+  "odlingskit-bla-ostronskivling-fyrkant": 3,
   "odlingskit-citronmussling-rund": 1,
   "odlingskit-igelkottstaggsvamp-fyrkant": 3,
   "odlingskit-kungsmussling-fyrkant": 3,
