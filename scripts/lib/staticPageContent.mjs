@@ -54,6 +54,7 @@ const hoursList = `<ul>
 <li>${t('hours_days_2')}</li>
 <li>${t('hours_days_3')}</li>
 <li>${t('hours_days_4')}</li>
+<li>${t('hours_days_5')}</li>
 </ul>`
 
 // The base styles in index.css (font, background, colors) already apply, since
