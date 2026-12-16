@@ -105,7 +105,8 @@ function productDescription(product) {
 }
 
 // Matches the policy on the returns page (src/locales/sv/translation.json,
-// returns_*) and the DHL rates in src/data/shippingMethods.ts. Update together.
+// returns_*), the DHL rates in src/data/shippingMethods.ts and the shipping
+// rate table in Google Merchant Center. Update together.
 const shippingPriceSek = 79
 const heavyShippingPriceSek = 119
 const heavyShippingCategories = ['odlingskit']
@@ -301,7 +302,13 @@ async function main() {
   )
   await writeFile(
     path.join(distDir, 'merchant-feed.xml'),
-    merchantFeed({ siteUrl, products: feedProducts, categories: catalog.categories, photoPathsBySlug }),
+    merchantFeed({
+      siteUrl,
+      products: feedProducts,
+      categories: catalog.categories,
+      photoPathsBySlug,
+      heavyShippingCategories,
+    }),
   )
   const storeProducts = generateProductPages ? catalog.products : []
   await writeFile(templatePath, withBody(template, storeBody(storeProducts, catalog.categories)))

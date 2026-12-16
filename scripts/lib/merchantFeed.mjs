@@ -3,9 +3,11 @@
 // each build, so it always matches the catalog.
 //
 // Format: RSS 2.0 with Google's g: namespace
-// (support.google.com/merchants/answer/7052112). Shipping and returns aren't in
-// the feed: they're set once in Merchant Center's settings, which can also
-// express the free-shipping-over-400-kr offer that a per-product value can't.
+// (support.google.com/merchants/answer/7052112). Shipping prices and returns
+// aren't in the feed: they're set once in Merchant Center's settings. The feed
+// only tags products in the heavier DHL band with a shipping label, which the
+// Merchant Center shipping service's rate table maps to the higher price, so no
+// product needs a shipping weight.
 //
 // One item per product. Variants (colour, embroidery) don't change the price,
 // so they aren't split into separate items.
@@ -13,6 +15,8 @@
 const maxDescriptionLength = 5000
 const maxTitleLength = 150
 const maxAdditionalImages = 10
+// Must match the label in Merchant Center's shipping rate table.
+const heavyShippingLabel = 'odlingskit'
 
 function xmlEscape(text) {
   return text
@@ -48,7 +52,7 @@ function hasNoIdentifiers(product) {
   return !product.gtin && (!product.brand || product.brand === 'Svampskogen')
 }
 
-function item(product, { siteUrl, photoPaths, categoryName }) {
+function item(product, { siteUrl, photoPaths, categoryName, heavy }) {
   const link = `${siteUrl}/store/${product.slug}`
   const images = photoPaths.map((photo) => `${siteUrl}/${photo}`)
   const fields = [
@@ -65,6 +69,7 @@ function item(product, { siteUrl, photoPaths, categoryName }) {
     ['g:gtin', product.gtin],
     ['g:identifier_exists', hasNoIdentifiers(product) ? 'no' : undefined],
     ['g:product_type', categoryName],
+    ['g:shipping_label', heavy ? heavyShippingLabel : undefined],
   ]
   const lines = fields
     .filter(([, value]) => value !== undefined)
@@ -73,9 +78,10 @@ function item(product, { siteUrl, photoPaths, categoryName }) {
 }
 
 // products: published products. photoPathsBySlug: Map of slug to photo paths
-// relative to the site root. Products without a photo are left out, since
+// relative to the site root. heavyShippingCategories: categories whose products
+// ship at the higher DHL price. Products without a photo are left out, since
 // Google rejects an item with no image.
-export function merchantFeed({ siteUrl, products, categories, photoPathsBySlug }) {
+export function merchantFeed({ siteUrl, products, categories, photoPathsBySlug, heavyShippingCategories }) {
   const categoryNames = new Map(categories.map((category) => [category.id, category.name.sv]))
   const items = products
     .filter((product) => (photoPathsBySlug.get(product.slug) ?? []).length > 0)
@@ -84,6 +90,7 @@ export function merchantFeed({ siteUrl, products, categories, photoPathsBySlug }
         siteUrl,
         photoPaths: photoPathsBySlug.get(product.slug),
         categoryName: categoryNames.get(product.category),
+        heavy: heavyShippingCategories.includes(product.category),
       }),
     )
   return `<?xml version="1.0" encoding="UTF-8"?>
