@@ -76,6 +76,8 @@ export function SiteFooter() {
           {t('hours_days_4')}
           <br />
           {t('hours_days_5')}
+          <br />
+          {t('hours_extra')}
         </FooterDetails>
       </FooterColumn>
       <FooterColumn>
