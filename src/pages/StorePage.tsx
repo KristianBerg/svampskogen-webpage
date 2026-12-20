@@ -1,4 +1,4 @@
-import { Trans, useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import styled from 'styled-components'
 import { Page } from '../components/Page'
@@ -9,8 +9,6 @@ import { formatPrice } from '../lib/formatPrice'
 import { getProductImages } from '../lib/productImages'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { freeShippingOffer, isFreeShippingActive } from '../data/shippingMethods'
-
-const CONTACT_EMAIL = 'kristian@svampskogen.com'
 
 const Banner = styled.div`
   width: min(960px, 92vw);
@@ -150,11 +148,7 @@ export default function StorePage() {
   return (
     <Page style={{ minHeight: '60vh' }}>
       <Banner role="note">
-        <Trans
-          i18nKey="mycelium_banner"
-          values={{ email: CONTACT_EMAIL }}
-          components={{ mail: <a href={`mailto:${CONTACT_EMAIL}`} /> }}
-        />
+        {t('grow_kits_banner')}
       </Banner>
       <Heading>{t('store_heading')}</Heading>
       {freeShippingOffer && isFreeShippingActive() && inStockProducts.length > 0 && (
