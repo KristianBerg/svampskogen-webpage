@@ -79,6 +79,7 @@ export default function AboutPage() {
       <HoursDays>{t('hours_days_4')}</HoursDays>
       <HoursDays>{t('hours_days_5')}</HoursDays>
       <HoursDays>{t('hours_extra')}</HoursDays>
+      <HoursDays>{t('hours_christmas')}</HoursDays>
       <Divider style={{ marginTop: '2rem' }} />
       <Section>
         <BodyText>{t('about_p1')}</BodyText>

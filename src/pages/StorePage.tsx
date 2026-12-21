@@ -149,6 +149,8 @@ export default function StorePage() {
     <Page style={{ minHeight: '60vh' }}>
       <Banner role="note">
         {t('grow_kits_banner')}
+        <br />
+        {t('christmas_banner')}
       </Banner>
       <Heading>{t('store_heading')}</Heading>
       {freeShippingOffer && isFreeShippingActive() && inStockProducts.length > 0 && (
