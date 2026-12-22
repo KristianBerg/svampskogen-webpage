@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import styled from 'styled-components'
+import { isNoticeActive } from '../data/seasonalNotices'
 
 const Footer = styled.footer`
   display: flex;
@@ -76,10 +77,18 @@ export function SiteFooter() {
           {t('hours_days_4')}
           <br />
           {t('hours_days_5')}
-          <br />
-          {t('hours_extra')}
-          <br />
-          {t('hours_christmas')}
+          {isNoticeActive('extraOpening') && (
+            <>
+              <br />
+              {t('hours_extra')}
+            </>
+          )}
+          {isNoticeActive('christmasClosure') && (
+            <>
+              <br />
+              {t('hours_christmas')}
+            </>
+          )}
         </FooterDetails>
       </FooterColumn>
       <FooterColumn>

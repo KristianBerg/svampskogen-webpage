@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import styled from 'styled-components'
 import { Page } from '../components/Page'
 import { usePageTitle } from '../hooks/usePageTitle'
+import { isNoticeActive } from '../data/seasonalNotices'
 
 const Divider = styled.hr`
   width: 4rem;
@@ -78,8 +79,8 @@ export default function AboutPage() {
       <HoursDays>{t('hours_days_3')}</HoursDays>
       <HoursDays>{t('hours_days_4')}</HoursDays>
       <HoursDays>{t('hours_days_5')}</HoursDays>
-      <HoursDays>{t('hours_extra')}</HoursDays>
-      <HoursDays>{t('hours_christmas')}</HoursDays>
+      {isNoticeActive('extraOpening') && <HoursDays>{t('hours_extra')}</HoursDays>}
+      {isNoticeActive('christmasClosure') && <HoursDays>{t('hours_christmas')}</HoursDays>}
       <Divider style={{ marginTop: '2rem' }} />
       <Section>
         <BodyText>{t('about_p1')}</BodyText>

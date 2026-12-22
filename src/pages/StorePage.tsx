@@ -9,6 +9,7 @@ import { formatPrice } from '../lib/formatPrice'
 import { getProductImages } from '../lib/productImages'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { freeShippingOffer, isFreeShippingActive } from '../data/shippingMethods'
+import { isNoticeActive } from '../data/seasonalNotices'
 
 const Banner = styled.div`
   width: min(960px, 92vw);
@@ -149,8 +150,13 @@ export default function StorePage() {
     <Page style={{ minHeight: '60vh' }}>
       <Banner role="note">
         {t('grow_kits_banner')}
-        <br />
-        {t('christmas_banner')}
+        {isNoticeActive('giftExchange') && (
+          <>
+            <br />
+            {isNoticeActive('christmasClosure') && `${t('christmas_closed_banner')} `}
+            {t('gift_exchange_banner')}
+          </>
+        )}
       </Banner>
       <Heading>{t('store_heading')}</Heading>
       {freeShippingOffer && isFreeShippingActive() && inStockProducts.length > 0 && (
